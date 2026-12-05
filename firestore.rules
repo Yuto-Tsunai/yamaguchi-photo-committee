@@ -1,0 +1,95 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.active == true;
+    }
+
+    function isAdmin() {
+      return isMember()
+        && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == "admin";
+    }
+
+    match /members/{userId} {
+      allow read: if isMember() && (request.auth.uid == userId || isAdmin());
+      allow write: if false;
+    }
+
+    match /posts/{postId} {
+      allow read: if isMember();
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly([
+          "title", "body", "authorUid", "authorName", "createdAt"
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 90
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 5000
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.authorName is string
+        && request.resource.data.createdAt == request.time;
+      allow update: if isMember()
+        && (resource.data.authorUid == request.auth.uid || isAdmin())
+        && request.resource.data.authorUid == resource.data.authorUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.keys().hasOnly([
+          "title", "body", "authorUid", "authorName", "createdAt"
+        ]);
+      allow delete: if isMember()
+        && (resource.data.authorUid == request.auth.uid || isAdmin());
+    }
+
+    // 部会メンバーだけが予定を閲覧・登録できる。
+    // 編集・削除は予定の登録者本人または管理者に限定。
+    match /events/{eventId} {
+      allow read: if isMember();
+
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly([
+          "title", "description", "startAt", "endAt",
+          "createdBy", "authorName", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 2000
+        && request.resource.data.startAt is timestamp
+        && request.resource.data.endAt is timestamp
+        && request.resource.data.endAt > request.resource.data.startAt
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.authorName is string
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isMember()
+        && (resource.data.createdBy == request.auth.uid || isAdmin())
+        && request.resource.data.keys().hasOnly([
+          "title", "description", "startAt", "endAt",
+          "createdBy", "authorName", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 2000
+        && request.resource.data.startAt is timestamp
+        && request.resource.data.endAt is timestamp
+        && request.resource.data.endAt > request.resource.data.startAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isMember()
+        && (resource.data.createdBy == request.auth.uid || isAdmin());
+    }
+  }
+}
