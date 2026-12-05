@@ -1,7 +1,7 @@
 
 // Firebase Consoleで取得したWebアプリの設定
 export const firebaseConfig = {
-  apiKey: "AIzaSyDnDc18bOdLRORi0Jz_5UeDxYQZLlpBabE",
+  apiKey: "AIzaSyAdCGeHOwx6wcNsoL7BfxtZPeCX9aA3Hlw",
   authDomain: "yamaguchi-scf28-photo.firebaseapp.com",
   projectId: "yamaguchi-scf28-photo",
   storageBucket: "yamaguchi-scf28-photo.firebasestorage.app",
