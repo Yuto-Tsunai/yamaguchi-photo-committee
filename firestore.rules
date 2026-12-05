@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 承認済みメンバーかどうかをサーバー側ルールで確認
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.active == true;
+    }
+    function isAdmin() {
+      return isMember()
+        && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == "admin";
+    }
+
+    match /members/{userId} {
+      // メンバーは自分の登録情報だけ閲覧可能。管理者は全員分を閲覧可能。
+      allow read: if isMember() && (request.auth.uid == userId || isAdmin());
+      // メンバー登録・権限変更はFirebase Consoleで管理者が行う。
+      allow write: if false;
+    }
+
+    match /posts/{postId} {
+      allow read: if isMember();
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly([
+          "title", "body", "authorUid", "authorName", "createdAt"
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 90
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 5000
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.authorName is string
+        && request.resource.data.createdAt == request.time;
+      // 投稿の編集・削除は投稿者本人または管理者だけ。
+      allow update: if isMember()
+        && (resource.data.authorUid == request.auth.uid || isAdmin())
+        && request.resource.data.authorUid == resource.data.authorUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.keys().hasOnly([
+          "title", "body", "authorUid", "authorName", "createdAt"
+        ]);
+      allow delete: if isMember()
+        && (resource.data.authorUid == request.auth.uid || isAdmin());
+    }
+  }
+}
