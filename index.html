@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>写真部門 生徒部門別部会 | やまぐち総文2028</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-mark">Y</span>
+        <span><strong>やまぐち総文2028</strong><small>写真部門 生徒部門別部会</small></span>
+      </a>
+      <div id="user-area" class="user-area hidden">
+        <span id="user-name" class="user-name"></span>
+        <button id="logout-button" class="button button-quiet">ログアウト</button>
+      </div>
+    </header>
+
+    <section id="login-view" class="login-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">STUDENT COMMITTEE PORTAL</p>
+        <h1>部会の活動を、<br><span>ひとつの場所に。</span></h1>
+        <p class="hero-description">連絡・予定・活動の記録を共有する、生徒部門別部会専用ポータル。</p>
+        <div class="feature-pills">
+          <span>PRIVATE SPACE</span><span>SHARED SCHEDULE</span><span>MEMBER POSTS</span>
+        </div>
+      </div>
+      <section class="login-card panel">
+        <div class="lock-icon">⌑</div>
+        <p class="eyebrow">MEMBERS ONLY</p>
+        <h2>メンバーログイン</h2>
+        <p class="muted">事前に登録されたGoogleアカウントでログインしてね。</p>
+        <button id="login-button" class="button button-primary google-button">
+          <span class="google-g">G</span> Googleアカウントでログイン
+        </button>
+        <p id="login-message" class="message" aria-live="polite"></p>
+        <p class="fine-print">このサイトは承認された部会メンバー向けです。</p>
+      </section>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="welcome-row">
+        <div><p class="eyebrow">PRIVATE WORKSPACE</p><h1>部会ポータル</h1><p class="muted">今日の連絡と、これからの予定を確認しよう。</p></div>
+        <span class="access-chip"><i></i> MEMBER ACCESS</span>
+      </div>
+
+      <nav class="tabs" aria-label="ページ切り替え">
+        <button class="tab active" data-panel="home-panel">ホーム</button>
+        <button class="tab" data-panel="calendar-panel">カレンダー</button>
+        <button class="tab" data-panel="posts-panel">投稿一覧</button>
+      </nav>
+
+      <section id="home-panel" class="panel tab-panel">
+        <div class="section-heading"><div><p class="eyebrow">NOTICE BOARD</p><h2>部会の共有スペース</h2></div><span class="live-label"><i></i> LIVE</span></div>
+        <div class="home-grid">
+          <article class="mini-card"><span class="mini-icon">✦</span><h3>連絡・お知らせ</h3><p>会議連絡や共有事項を投稿できるよ。</p></article>
+          <article class="mini-card"><span class="mini-icon">▦</span><h3>予定を確認</h3><p>部会メンバー限定の共有カレンダー。</p></article>
+          <article class="mini-card"><span class="mini-icon">↗</span><h3>みんなで共有</h3><p>メンバー全員が投稿できる共有スペース。</p></article>
+        </div>
+        <div class="section-heading recent-heading"><div><p class="eyebrow">LATEST UPDATES</p><h2>最近の投稿</h2></div><button class="text-button" data-goto="posts-panel">すべて見る →</button></div>
+        <div id="recent-posts" class="post-list"><p class="muted">投稿を読み込んでいます…</p></div>
+      </section>
+
+      <section id="calendar-panel" class="panel tab-panel hidden">
+        <div class="section-heading"><div><p class="eyebrow">SHARED SCHEDULE</p><h2>部会カレンダー</h2></div><span class="private-label">PRIVATE</span></div>
+        <p class="muted">このサイトにログインできる部会メンバーだけが閲覧・登録できる予定表だよ。</p>
+        <div class="calendar-toolbar">
+          <div class="calendar-month-controls">
+            <button id="calendar-prev" class="button button-quiet" type="button" aria-label="前の月">‹</button>
+            <h3 id="calendar-month-label">----</h3>
+            <button id="calendar-next" class="button button-quiet" type="button" aria-label="次の月">›</button>
+            <button id="calendar-today" class="button button-quiet" type="button">今日</button>
+          </div>
+          <span id="calendar-status" class="live-label"><i></i> FIRESTORE</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid" aria-label="月間カレンダー"></div>
+        <div class="calendar-details">
+          <section class="calendar-day-events">
+            <div class="section-heading"><div><p class="eyebrow">SELECTED DATE</p><h2 id="selected-date-label">日付を選択</h2></div></div>
+            <div id="calendar-event-list" class="post-list"><p class="muted">予定を読み込んでいます…</p></div>
+          </section>
+          <form id="event-form" class="post-form calendar-event-form">
+            <div class="section-heading"><div><p class="eyebrow">ADD / EDIT EVENT</p><h2 id="event-form-heading">予定を追加</h2></div></div>
+            <label for="event-title">予定名</label>
+            <input id="event-title" maxlength="100" required placeholder="例：部会オンライン打ち合わせ">
+            <label for="event-start">開始日時</label>
+            <input id="event-start" type="datetime-local" required>
+            <label for="event-end">終了日時</label>
+            <input id="event-end" type="datetime-local" required>
+            <label for="event-description">内容・場所（任意）</label>
+            <textarea id="event-description" rows="3" maxlength="2000" placeholder="予定の内容や場所など"></textarea>
+            <div class="form-footer">
+              <span class="muted">登録した予定は部会メンバー全員に共有されるよ。</span>
+              <div class="event-form-actions">
+                <button id="event-cancel" class="button button-quiet hidden" type="button">編集をやめる</button>
+                <button id="event-delete" class="button button-quiet hidden" type="button">削除</button>
+                <button id="event-submit" class="button button-primary" type="submit">予定を登録</button>
+              </div>
+            </div>
+            <p id="event-message" class="message" aria-live="polite"></p>
+          </form>
+        </div>
+        <p class="fine-print">予定データはFirebase Firestoreに保存され、承認済みメンバーだけが読み書きできるよ。</p>
+      </section>
+
+      <section id="posts-panel" class="panel tab-panel hidden">
+        <div class="section-heading"><div><p class="eyebrow">MEMBER POSTS</p><h2>投稿・情報共有</h2></div></div>
+        <form id="post-form" class="post-form">
+          <label for="post-title">タイトル</label>
+          <input id="post-title" maxlength="90" required placeholder="例：次回の打ち合わせについて">
+          <label for="post-body">内容</label>
+          <textarea id="post-body" rows="4" maxlength="5000" required placeholder="共有したい内容を書いてね。"></textarea>
+          <div class="form-footer"><span class="muted">投稿は部会メンバーに共有されるよ。</span><button class="button button-primary" type="submit">投稿する ↗</button></div>
+          <p id="post-message" class="message" aria-live="polite"></p>
+        </form>
+        <div class="section-heading list-heading"><div><p class="eyebrow">ALL POSTS</p><h2>投稿一覧</h2></div></div>
+        <div id="all-posts" class="post-list"><p class="muted">投稿を読み込んでいます…</p></div>
+      </section>
+    </section>
+
+    <footer class="footer"><span>やまぐち総文2028 写真部門</span><span>STUDENT COMMITTEE PORTAL</span></footer>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
