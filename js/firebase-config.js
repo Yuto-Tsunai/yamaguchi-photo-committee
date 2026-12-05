@@ -12,4 +12,4 @@ export const firebaseConfig = {
 
 // Googleカレンダーの埋め込みURL
 // カレンダーの設定が終わってから入力する
-export const calendarEmbedUrl = "";
+export const calendarEmbedUrl = "https://calendar.google.com/calendar/embed?src=classroom105371168983488451341%40group.calendar.google.com&ctz=Asia%2FTokyo";
