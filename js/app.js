@@ -66,17 +66,30 @@ if (!configReady) {
   });
 }
 
+
 async function login() {
   loginMessage.textContent = "";
+
   try {
     const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
+    provider.setCustomParameters({
+      prompt: "select_account"
+    });
+
     await signInWithPopup(auth, provider);
+
   } catch (error) {
-    console.error(error);
-    loginMessage.textContent = "ログインできなかったよ。Googleログイン設定と承認済みドメインを確認してね。";
+    console.error("Googleログインエラー:", error);
+    console.error("エラーコード:", error.code);
+    console.error("エラーメッセージ:", error.message);
+
+    loginMessage.textContent =
+      "ログイン失敗: " +
+      (error.code || error.message || "原因不明");
+
   }
 }
+
 
 async function logout() {
   if (!confirm("ログアウトする？")) return;
