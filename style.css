@@ -1,0 +1,879 @@
+/*
+============================================================
+やまぐち総文2028 写真部門サイト CSS
+【色や雰囲気を変えるときは、まず :root を編集！】
+例：--color-accent: #78dec9; のカラーコードを変更すると、
+ボタン・選択中のタブ・カレンダーの強調色などが変わるよ。
+============================================================
+*/
+:root {
+  color-scheme: dark; /* ブラウザー標準の入力欄なども暗色テーマに合わせる */
+  /* 基本カラー */
+  --color-background: #0b1020; /* ページ全体の背景色 */
+  --color-panel: rgba(19, 28, 47, .88); /* 半透明パネルの背景色 */
+  --color-panel-strong: #17233a; /* 濃いパネル背景 */
+  --color-line: rgba(174, 194, 225, .13); /* 枠線・区切り線 */
+  --color-text: #edf3ff; /* 通常の文字色 */
+  --color-muted: #91a0b9; /* 補足説明などの薄い文字色 */
+  --color-accent: #78dec9; /* メインのアクセント色 */
+  --color-accent-secondary: #8ca9ff; /* 2番目のアクセント色 */
+  --color-danger: #ff8c9b; /* エラー・削除などの注意色 */
+  --color-background-glow: #1b2a49; /* ページ上部の背景グラデーション */
+  --color-glow-blue: #5d8cff; /* 左側のぼかし光 */
+  --color-glow-green: #55d7bd; /* 右側のぼかし光 */
+  --color-logo-start: #7ae0ca; /* ロゴ背景グラデーション開始色 */
+  --color-logo-end: #83a6ff; /* ロゴ背景グラデーション終了色 */
+  --color-logo-text: #0c1727; /* ロゴ内の文字色 */
+  --color-chip-text: #b8c7df; /* 小さなラベルの文字色 */
+  --color-accent-soft: rgba(120,222,201,.12); /* 薄いアクセント色の背景 */
+  --color-fine-print: #71819b; /* 小さな注意書きの文字色 */
+  --color-button-quiet: #202c42; /* 控えめなボタンの背景 */
+  --color-button-quiet-text: #d7e1f2; /* 控えめなボタンの文字色 */
+  --color-button-gradient-end: #a3e8d7; /* メインボタンのグラデーション終了色 */
+  --color-button-primary-text: #0a1a20; /* メインボタンの文字色 */
+  --color-google-blue: #4285f4; /* GoogleのGマークの青 */
+  --color-footer: #64738c; /* フッターの文字色 */
+  --color-card: rgba(28,42,65,.55); /* ホーム画面カードの背景 */
+  --color-post: rgba(28,42,65,.42); /* 投稿カードの背景 */
+  --color-post-text: #c2cee0; /* 投稿本文の文字色 */
+  --color-calendar-frame: #fff; /* 埋め込みカレンダーの外側背景 */
+  --color-form-label: #c7d4e8; /* 入力フォームの項目名の文字色 */
+  --color-input-background: #0e1728; /* 入力欄の背景色 */
+  --color-input-border: #2a3953; /* 入力欄の枠線色 */
+  --color-calendar-day: rgba(28,42,65,.52); /* カレンダーの日付マスの背景 */
+  --color-calendar-hover: rgba(120,222,201,.08); /* 日付マスにマウスを乗せたときの背景 */
+  --color-calendar-selected: rgba(120,222,201,.10); /* 選択中の日付マスの背景 */
+  --color-event-card: rgba(28,42,65,.48); /* 予定カード・予定入力欄の背景 */
+  font-family: Inter, "Yu Gothic UI", "Meiryo", sans-serif; /* サイト全体で使うフォント */
+}
+
+/* すべてのHTML要素に共通する幅と高さの計算方法 */
+* {
+  box-sizing: border-box; /* 幅・高さの計算方法。border-boxは余白と枠線を指定サイズに含める */
+}
+
+/* ページ全体の背景・文字色・最低高さ */
+body {
+  margin: 0; /* 要素の外側の余白 */
+  min-height: 100vh; /* 最低限確保する高さ */
+  background: radial-gradient(ellipse at 50% -20%, var(--color-background-glow) 0, var(--color-background) 58%); /* 背景色・画像・グラデーション */
+  color: var(--color-text); /* 文字色 */
+}
+
+/* ボタンと入力欄のフォントを統一 */
+button, input, textarea {
+  font: inherit; /* この項目の設定 */
+}
+
+/* ボタンにマウスを乗せたときのカーソル */
+button {
+  cursor: pointer; /* マウスカーソルの形 */
+}
+
+/* このクラスが付いた要素を画面から隠す */
+.hidden {
+  display: none; /* 要素の表示方法や並べ方 */
+}
+
+/* 背景に浮かぶ、ぼかした光の共通設定 */
+.ambient {
+  position: fixed; /* 配置方法 */
+  width: 340px; /* 横幅 */
+  height: 340px; /* 高さ */
+  border-radius: 50%; /* 角の丸み */
+  filter: blur(110px); /* ぼかしなどの視覚効果 */
+  opacity: .12; /* 透明度。0は透明、1は不透明 */
+  pointer-events: none; /* マウス操作を受け付けるかどうか */
+}
+
+/* 左側に配置する青い背景の光 */
+.ambient-one {
+  background: var(--color-glow-blue); /* 背景色・画像・グラデーション */
+  top: 18%; /* 上端からの位置 */
+  left: -180px; /* 左端からの位置 */
+}
+
+/* 右側に配置する緑色の背景の光 */
+.ambient-two {
+  background: var(--color-glow-green); /* 背景色・画像・グラデーション */
+  right: -180px; /* 右端からの位置 */
+  bottom: 4%; /* 下端からの位置 */
+}
+
+/* ページ内容を中央に配置する外枠 */
+.shell {
+  width: min(1120px, calc(100% - 40px)); /* 横幅 */
+  margin: 0 auto; /* 要素の外側の余白 */
+  position: relative; /* 配置方法 */
+}
+
+/* ページ上部のヘッダー */
+.topbar {
+  height: 86px; /* 高さ */
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  justify-content: space-between; /* 並べた要素の横方向の配置 */
+  border-bottom: 1px solid var(--color-line); /* 下側だけの枠線 */
+}
+
+/* ロゴとサイト名の並び */
+.brand {
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  gap: 12px; /* 要素同士の隙間 */
+  text-decoration: none; /* 下線など文字の装飾 */
+  color: var(--color-text); /* 文字色 */
+}
+
+/* ロゴの四角いマーク */
+.brand-mark {
+  display: grid; /* 要素の表示方法や並べ方 */
+  place-items: center; /* 縦横両方向の揃え方 */
+  width: 40px; /* 横幅 */
+  height: 40px; /* 高さ */
+  border-radius: 12px; /* 角の丸み */
+  background: linear-gradient(135deg, var(--color-logo-start), var(--color-logo-end)); /* 背景色・画像・グラデーション */
+  color: var(--color-logo-text); /* 文字色 */
+  font-weight: 900; /* 文字の太さ */
+  font-size: 21px; /* 文字の大きさ */
+}
+
+/* ロゴ横の文字をブロック表示 */
+.brand strong, .brand small {
+  display: block; /* 要素の表示方法や並べ方 */
+}
+
+/* ロゴ横のメインタイトル */
+.brand strong {
+  font-size: 13px; /* 文字の大きさ */
+  letter-spacing: .06em; /* 文字と文字の間隔 */
+}
+
+/* ロゴ横の補足説明 */
+.brand small {
+  color: var(--color-muted); /* 文字色 */
+  font-size: 11px; /* 文字の大きさ */
+  margin-top: 4px; /* この項目の設定 */
+}
+
+/* ログインユーザー情報の配置 */
+.user-area {
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  gap: 14px; /* 要素同士の隙間 */
+}
+
+/* ログインユーザー名 */
+.user-name {
+  color: var(--color-muted); /* 文字色 */
+  font-size: 13px; /* 文字の大きさ */
+}
+
+/* ログイン画面の左右2カラム配置 */
+.login-layout {
+  min-height: 620px; /* 最低限確保する高さ */
+  display: grid; /* 要素の表示方法や並べ方 */
+  grid-template-columns: 1.2fr .8fr; /* Gridの列数と列幅 */
+  gap: 70px; /* 要素同士の隙間 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  padding: 70px 5%; /* 要素の内側の余白 */
+}
+
+/* 見出し上の小さなラベル */
+.eyebrow {
+  color: var(--color-accent); /* 文字色 */
+  font-size: 10px; /* 文字の大きさ */
+  font-weight: 800; /* 文字の太さ */
+  letter-spacing: .2em; /* 文字と文字の間隔 */
+  margin: 0 0 13px; /* 要素の外側の余白 */
+}
+
+/* ログイン画面の大きな見出し */
+.hero-copy h1 {
+  font-size: clamp(38px, 5vw, 62px); /* 文字の大きさ */
+  line-height: 1.2; /* 行と行の間隔 */
+  letter-spacing: -.045em; /* 文字と文字の間隔 */
+  margin: 0; /* 要素の外側の余白 */
+}
+
+/* 見出しの一部をアクセント色にする */
+.hero-copy h1 span {
+  color: var(--color-accent); /* 文字色 */
+}
+
+/* ログイン画面の説明文 */
+.hero-description {
+  color: var(--color-muted); /* 文字色 */
+  line-height: 1.9; /* 行と行の間隔 */
+  max-width: 440px; /* 横幅の最大値 */
+  margin-top: 24px; /* この項目の設定 */
+}
+
+/* 機能ラベルを並べる領域 */
+.feature-pills {
+  display: flex; /* 要素の表示方法や並べ方 */
+  flex-wrap: wrap; /* 横に並びきらない要素を折り返すか */
+  gap: 8px; /* 要素同士の隙間 */
+  margin-top: 36px; /* この項目の設定 */
+}
+
+/* 丸いラベルの共通デザイン */
+.feature-pills span, .access-chip, .private-label {
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  border-radius: 99px; /* 角の丸み */
+  padding: 8px 11px; /* 要素の内側の余白 */
+  color: var(--color-chip-text); /* 文字色 */
+  font-size: 9px; /* 文字の大きさ */
+  letter-spacing: .12em; /* 文字と文字の間隔 */
+}
+
+/* カード・パネルの共通デザイン */
+.panel {
+  background: var(--color-panel); /* 背景色・画像・グラデーション */
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  border-radius: 22px; /* 角の丸み */
+  box-shadow: 0 22px 70px rgba(0,0,0,.22); /* 影の設定 */
+  backdrop-filter: blur(16px); /* 要素の後ろにある背景への効果 */
+}
+
+/* ログインカードの大きさと配置 */
+.login-card {
+  padding: 34px; /* 要素の内側の余白 */
+  max-width: 390px; /* 横幅の最大値 */
+  width: 100%; /* 横幅 */
+  justify-self: end; /* この要素だけの横方向の配置 */
+}
+
+/* ログインカード内の鍵アイコン */
+.lock-icon {
+  width: 42px; /* 横幅 */
+  height: 42px; /* 高さ */
+  display: grid; /* 要素の表示方法や並べ方 */
+  place-items: center; /* 縦横両方向の揃え方 */
+  border-radius: 13px; /* 角の丸み */
+  background: var(--color-accent-soft); /* 背景色・画像・グラデーション */
+  color: var(--color-accent); /* 文字色 */
+  font-size: 26px; /* 文字の大きさ */
+  margin-bottom: 25px; /* この項目の設定 */
+}
+
+/* 見出しの基本デザイン */
+h2 {
+  font-size: 22px; /* 文字の大きさ */
+  margin: 0 0 10px; /* 要素の外側の余白 */
+  letter-spacing: -.02em; /* 文字と文字の間隔 */
+}
+
+/* 補足説明用の薄い文字 */
+.muted {
+  color: var(--color-muted); /* 文字色 */
+  font-size: 13px; /* 文字の大きさ */
+  line-height: 1.8; /* 行と行の間隔 */
+}
+
+/* ボタン全体の形・余白・動き */
+.button {
+  border: 0; /* 枠線の太さ・種類・色 */
+  border-radius: 12px; /* 角の丸み */
+  padding: 12px 17px; /* 要素の内側の余白 */
+  font-weight: 750; /* 文字の太さ */
+  transition: transform .18s, filter .18s; /* 変化するときのアニメーション */
+}
+
+/* マウスを乗せたときのボタンの動き */
+.button:hover {
+  transform: translateY(-1px); /* 移動・拡大縮小などの変形 */
+  filter: brightness(1.08); /* ぼかしなどの視覚効果 */
+}
+
+/* メイン操作ボタン */
+.button-primary {
+  background: linear-gradient(110deg, var(--color-accent), var(--color-button-gradient-end)); /* 背景色・画像・グラデーション */
+  color: var(--color-button-primary-text); /* 文字色 */
+}
+
+/* 控えめな操作ボタン */
+.button-quiet {
+  background: var(--color-button-quiet); /* 背景色・画像・グラデーション */
+  color: var(--color-button-quiet-text); /* 文字色 */
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  font-size: 12px; /* 文字の大きさ */
+}
+
+/* Googleログインボタン */
+.google-button {
+  width: 100%; /* 横幅 */
+  margin-top: 25px; /* この項目の設定 */
+  display: flex; /* 要素の表示方法や並べ方 */
+  justify-content: center; /* 並べた要素の横方向の配置 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  gap: 12px; /* 要素同士の隙間 */
+}
+
+/* GoogleのGマーク */
+.google-g {
+  background: white; /* 背景色・画像・グラデーション */
+  border-radius: 50%; /* 角の丸み */
+  width: 22px; /* 横幅 */
+  height: 22px; /* 高さ */
+  display: grid; /* 要素の表示方法や並べ方 */
+  place-items: center; /* 縦横両方向の揃え方 */
+  color: var(--color-google-blue); /* 文字色 */
+  font-weight: 900; /* 文字の太さ */
+}
+
+/* エラーや状態メッセージ */
+.message {
+  min-height: 18px; /* 最低限確保する高さ */
+  color: var(--color-danger); /* 文字色 */
+  font-size: 12px; /* 文字の大きさ */
+  line-height: 1.6; /* 行と行の間隔 */
+}
+
+/* 小さな注意書き */
+.fine-print {
+  color: var(--color-fine-print); /* 文字色 */
+  font-size: 10px; /* 文字の大きさ */
+  line-height: 1.7; /* 行と行の間隔 */
+}
+
+/* ログイン後の歓迎メッセージ行 */
+.welcome-row {
+  display: flex; /* 要素の表示方法や並べ方 */
+  justify-content: space-between; /* 並べた要素の横方向の配置 */
+  align-items: end; /* 並べた要素の縦方向の揃え方 */
+  padding: 48px 2px 28px; /* 要素の内側の余白 */
+}
+
+/* ログイン後の大きな見出し */
+.welcome-row h1 {
+  font-size: 34px; /* 文字の大きさ */
+  margin: 0 0 8px; /* 要素の外側の余白 */
+}
+
+/* アクセス権限などを示すラベル */
+.access-chip {
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  gap: 8px; /* 要素同士の隙間 */
+  margin-bottom: 13px; /* この項目の設定 */
+}
+
+/* 状態を示す小さなランプ */
+.access-chip i, .live-label i {
+  width: 7px; /* 横幅 */
+  height: 7px; /* 高さ */
+  display: inline-block; /* 要素の表示方法や並べ方 */
+  border-radius: 50%; /* 角の丸み */
+  background: var(--color-accent); /* 背景色・画像・グラデーション */
+  box-shadow: 0 0 12px var(--color-accent); /* 影の設定 */
+}
+
+/* 画面切り替えタブ全体 */
+.tabs {
+  display: flex; /* 要素の表示方法や並べ方 */
+  gap: 8px; /* 要素同士の隙間 */
+  border-bottom: 1px solid var(--color-line); /* 下側だけの枠線 */
+  margin-bottom: 20px; /* この項目の設定 */
+}
+
+/* 通常状態のタブ */
+.tab {
+  background: transparent; /* 背景色・画像・グラデーション */
+  color: var(--color-muted); /* 文字色 */
+  border: 0; /* 枠線の太さ・種類・色 */
+  padding: 13px 17px; /* 要素の内側の余白 */
+  border-bottom: 2px solid transparent; /* 下側だけの枠線 */
+  font-size: 13px; /* 文字の大きさ */
+}
+
+/* 選択中のタブ */
+.tab.active {
+  color: var(--color-accent); /* 文字色 */
+  border-bottom-color: var(--color-accent); /* 下側の枠線の色 */
+}
+
+/* タブ内の内容領域 */
+.tab-panel {
+  padding: 30px; /* 要素の内側の余白 */
+  min-height: 390px; /* 最低限確保する高さ */
+}
+
+/* セクションの見出し行 */
+.section-heading {
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  justify-content: space-between; /* 並べた要素の横方向の配置 */
+  gap: 16px; /* 要素同士の隙間 */
+  margin-bottom: 24px; /* この項目の設定 */
+}
+
+/* セクション見出しの余白 */
+.section-heading h2 {
+  margin: 0; /* 要素の外側の余白 */
+}
+
+/* リアルタイム状態などのラベル */
+.live-label {
+  color: var(--color-accent); /* 文字色 */
+  font-size: 10px; /* 文字の大きさ */
+  letter-spacing: .12em; /* 文字と文字の間隔 */
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  gap: 8px; /* 要素同士の隙間 */
+}
+
+/* ホーム画面のカードを3列に配置 */
+.home-grid {
+  display: grid; /* 要素の表示方法や並べ方 */
+  grid-template-columns: repeat(3, 1fr); /* Gridの列数と列幅 */
+  gap: 13px; /* 要素同士の隙間 */
+}
+
+/* ホーム画面の小さなカード */
+.mini-card {
+  padding: 20px; /* 要素の内側の余白 */
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  background: var(--color-card); /* 背景色・画像・グラデーション */
+  border-radius: 16px; /* 角の丸み */
+}
+
+/* 小さなカード内のアイコン */
+.mini-icon {
+  color: var(--color-accent); /* 文字色 */
+  font-size: 23px; /* 文字の大きさ */
+}
+
+/* 小さなカードのタイトル */
+.mini-card h3 {
+  font-size: 14px; /* 文字の大きさ */
+  margin: 16px 0 7px; /* 要素の外側の余白 */
+}
+
+/* 小さなカードの説明 */
+.mini-card p {
+  color: var(--color-muted); /* 文字色 */
+  font-size: 12px; /* 文字の大きさ */
+  line-height: 1.7; /* 行と行の間隔 */
+  margin: 0; /* 要素の外側の余白 */
+}
+
+/* 最近の投稿欄の見出し */
+.recent-heading {
+  margin: 38px 0 15px; /* 要素の外側の余白 */
+}
+
+/* 文字だけで表示するボタン */
+.text-button {
+  color: var(--color-accent); /* 文字色 */
+  background: transparent; /* 背景色・画像・グラデーション */
+  border: 0; /* 枠線の太さ・種類・色 */
+  font-size: 12px; /* 文字の大きさ */
+}
+
+/* 投稿カードを縦に並べる領域 */
+.post-list {
+  display: grid; /* 要素の表示方法や並べ方 */
+  gap: 10px; /* 要素同士の隙間 */
+}
+
+/* 1件分の投稿カード */
+.post-item {
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  background: var(--color-post); /* 背景色・画像・グラデーション */
+  padding: 17px 19px; /* 要素の内側の余白 */
+  border-radius: 14px; /* 角の丸み */
+}
+
+/* 投稿者や日時などの補足情報 */
+.post-meta {
+  color: var(--color-muted); /* 文字色 */
+  font-size: 10px; /* 文字の大きさ */
+  margin-bottom: 8px; /* この項目の設定 */
+}
+
+/* 投稿タイトル */
+.post-item h3 {
+  font-size: 15px; /* 文字の大きさ */
+  margin: 0 0 8px; /* 要素の外側の余白 */
+}
+
+/* 投稿本文 */
+.post-item p {
+  white-space: pre-wrap; /* 空白や改行の扱い */
+  color: var(--color-post-text); /* 文字色 */
+  font-size: 13px; /* 文字の大きさ */
+  line-height: 1.8; /* 行と行の間隔 */
+  margin: 0; /* 要素の外側の余白 */
+  overflow-wrap: anywhere; /* 長い文字列の折り返し方 */
+}
+
+/* 投稿カード内の操作ボタン */
+.post-actions {
+  display: flex; /* 要素の表示方法や並べ方 */
+  justify-content: flex-end; /* 並べた要素の横方向の配置 */
+  gap: 8px; /* 要素同士の隙間 */
+  margin-top: 12px; /* この項目の設定 */
+}
+
+/* 編集・削除などの小さな操作ボタン */
+.small-action {
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  background: transparent; /* 背景色・画像・グラデーション */
+  color: var(--color-muted); /* 文字色 */
+  border-radius: 8px; /* 角の丸み */
+  padding: 6px 10px; /* 要素の内側の余白 */
+  font-size: 11px; /* 文字の大きさ */
+}
+
+/* 削除ボタン */
+.small-action.delete {
+  color: var(--color-danger); /* 文字色 */
+}
+
+/* 埋め込みカレンダーの外枠 */
+.calendar-frame-wrap {
+  margin-top: 22px; /* この項目の設定 */
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  border-radius: 14px; /* 角の丸み */
+  overflow: hidden; /* 枠からはみ出した内容の扱い */
+  background: var(--color-calendar-frame); /* 背景色・画像・グラデーション */
+}
+
+/* 埋め込みカレンダー本体 */
+.calendar-frame-wrap iframe {
+  width: 100%; /* 横幅 */
+  height: 620px; /* 高さ */
+  display: block; /* 要素の表示方法や並べ方 */
+}
+
+/* 投稿フォーム全体 */
+.post-form {
+  background: var(--color-event-card); /* 背景色・画像・グラデーション */
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  border-radius: 16px; /* 角の丸み */
+  padding: 20px; /* 要素の内側の余白 */
+}
+
+/* 投稿フォームの項目名 */
+.post-form label {
+  display: block; /* 要素の表示方法や並べ方 */
+  color: var(--color-form-label); /* 文字色 */
+  font-size: 12px; /* 文字の大きさ */
+  margin: 0 0 8px; /* 要素の外側の余白 */
+}
+
+/* 投稿フォームの入力欄 */
+.post-form input, .post-form textarea {
+  width: 100%; /* 横幅 */
+  background: var(--color-input-background); /* 背景色・画像・グラデーション */
+  border: 1px solid var(--color-input-border); /* 枠線の太さ・種類・色 */
+  border-radius: 10px; /* 角の丸み */
+  color: var(--color-text); /* 文字色 */
+  padding: 12px 13px; /* 要素の内側の余白 */
+  outline: none; /* 入力欄などの輪郭線 */
+  margin-bottom: 16px; /* この項目の設定 */
+}
+
+/* 入力欄を選択したときの枠線 */
+.post-form input:focus, .post-form textarea:focus {
+  border-color: var(--color-accent); /* 枠線の色 */
+}
+
+/* 複数行入力欄 */
+.post-form textarea {
+  resize: vertical; /* 入力欄をサイズ変更できる方向 */
+  line-height: 1.7; /* 行と行の間隔 */
+}
+
+/* フォーム下部の説明文とボタン */
+.form-footer {
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  justify-content: space-between; /* 並べた要素の横方向の配置 */
+  gap: 12px; /* 要素同士の隙間 */
+}
+
+/* フォーム下部の補足文字 */
+.form-footer .muted {
+  font-size: 11px; /* 文字の大きさ */
+}
+
+/* 一覧欄の見出し */
+.list-heading {
+  margin: 32px 0 15px; /* 要素の外側の余白 */
+}
+
+/* ページ最下部のフッター */
+.footer {
+  display: flex; /* 要素の表示方法や並べ方 */
+  justify-content: space-between; /* 並べた要素の横方向の配置 */
+  gap: 15px; /* 要素同士の隙間 */
+  padding: 28px 2px 35px; /* 要素の内側の余白 */
+  color: var(--color-footer); /* 文字色 */
+  font-size: 10px; /* 文字の大きさ */
+  letter-spacing: .08em; /* 文字と文字の間隔 */
+}
+
+@media (max-width: 760px) {
+  /* ページ内容を中央に配置する外枠 */
+  .shell {
+    width: min(100% - 26px, 600px); /* 横幅 */
+  }
+  /* ログイン画面の左右2カラム配置 */
+  .login-layout {
+    grid-template-columns: 1fr; /* Gridの列数と列幅 */
+    gap: 34px; /* 要素同士の隙間 */
+    padding: 55px 3% 40px; /* 要素の内側の余白 */
+  }
+  /* ログインカードの大きさと配置 */
+  .login-card {
+    justify-self: stretch; /* この要素だけの横方向の配置 */
+    max-width: none; /* 横幅の最大値 */
+  }
+  /* ログイン画面の大きな見出し */
+  .hero-copy h1 {
+    font-size: 43px; /* 文字の大きさ */
+  }
+  /* ログイン後の歓迎メッセージ行 */
+  .welcome-row {
+    align-items: start; /* 並べた要素の縦方向の揃え方 */
+    flex-direction: column; /* 並べる方向 */
+    gap: 12px; /* 要素同士の隙間 */
+    padding-top: 35px; /* この項目の設定 */
+  }
+  /* ホーム画面のカードを3列に配置 */
+  .home-grid {
+    grid-template-columns: 1fr; /* Gridの列数と列幅 */
+  }
+  /* タブ内の内容領域 */
+  .tab-panel {
+    padding: 20px 15px; /* 要素の内側の余白 */
+  }
+  /* 埋め込みカレンダー本体 */
+  .calendar-frame-wrap iframe {
+    height: 520px; /* 高さ */
+  }
+  /* フォーム下部の説明文とボタン */
+  .form-footer {
+    align-items: stretch; /* 並べた要素の縦方向の揃え方 */
+    flex-direction: column; /* 並べる方向 */
+  }
+  /* 該当するHTML要素の見た目を設定 */
+  .form-footer .button {
+    width: 100%; /* 横幅 */
+  }
+  /* ページ最下部のフッター */
+  .footer {
+    flex-direction: column; /* 並べる方向 */
+  }
+}
+
+/* Firebase member-only calendar */
+
+/* カレンダー上部の年月・操作ボタン行 */
+.calendar-toolbar {
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  justify-content: space-between; /* 並べた要素の横方向の配置 */
+  gap: 14px; /* 要素同士の隙間 */
+  margin: 22px 0 14px; /* 要素の外側の余白 */
+  flex-wrap: wrap; /* 横に並びきらない要素を折り返すか */
+}
+
+/* 月を移動する操作ボタンの並び */
+.calendar-month-controls {
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: center; /* 並べた要素の縦方向の揃え方 */
+  gap: 9px; /* 要素同士の隙間 */
+}
+
+/* カレンダーの年月表示 */
+.calendar-month-controls h3 {
+  min-width: 130px; /* 横幅の最小値 */
+  text-align: center; /* 文字の揃え方 */
+  margin: 0; /* 要素の外側の余白 */
+  font-size: 18px; /* 文字の大きさ */
+}
+
+/* 日付を7列に並べるカレンダー本体 */
+.calendar-grid {
+  display: grid; /* 要素の表示方法や並べ方 */
+  grid-template-columns: repeat(7,minmax(0,1fr)); /* Gridの列数と列幅 */
+  gap: 6px; /* 要素同士の隙間 */
+}
+
+/* 月曜日から日曜日までの曜日表示 */
+.calendar-weekday {
+  text-align: center; /* 文字の揃え方 */
+  color: var(--color-muted); /* 文字色 */
+  font-size: 11px; /* 文字の大きさ */
+  padding: 9px 0; /* 要素の内側の余白 */
+}
+
+/* カレンダーの日付1マス */
+.calendar-day {
+  min-height: 76px; /* 最低限確保する高さ */
+  display: flex; /* 要素の表示方法や並べ方 */
+  flex-direction: column; /* 並べる方向 */
+  align-items: flex-start; /* 並べた要素の縦方向の揃え方 */
+  gap: 9px; /* 要素同士の隙間 */
+  padding: 10px; /* 要素の内側の余白 */
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  border-radius: 12px; /* 角の丸み */
+  background: var(--color-calendar-day); /* 背景色・画像・グラデーション */
+  color: var(--color-text); /* 文字色 */
+  text-align: left; /* 文字の揃え方 */
+}
+
+/* 操作できる日付マスにマウスを乗せたとき */
+.calendar-day:hover:not(:disabled) {
+  border-color: var(--color-accent); /* 枠線の色 */
+  background: var(--color-calendar-hover); /* 背景色・画像・グラデーション */
+}
+
+/* 選択中の日付マス */
+.calendar-day.selected {
+  border-color: var(--color-accent); /* 枠線の色 */
+  box-shadow: inset 0 0 0 1px var(--color-accent); /* 影の設定 */
+  background: var(--color-calendar-selected); /* 背景色・画像・グラデーション */
+}
+
+/* 今日の日付の数字 */
+.calendar-day.today .calendar-day-number {
+  color: var(--color-accent); /* 文字色 */
+  font-weight: 800; /* 文字の太さ */
+}
+
+/* 表示中の月ではない日付マス */
+.calendar-day.outside-month {
+  opacity: .18; /* 透明度。0は透明、1は不透明 */
+}
+
+/* 操作できない日付マス */
+.calendar-day:disabled {
+  cursor: default; /* マウスカーソルの形 */
+}
+
+/* 日付マス内の予定数 */
+.calendar-event-count {
+  color: var(--color-accent); /* 文字色 */
+  font-size: 10px; /* 文字の大きさ */
+  font-weight: 700; /* 文字の太さ */
+}
+
+/* 日付別予定と入力欄の配置 */
+.calendar-details {
+  display: grid; /* 要素の表示方法や並べ方 */
+  grid-template-columns: minmax(0,1fr) minmax(280px,.9fr); /* Gridの列数と列幅 */
+  gap: 18px; /* 要素同士の隙間 */
+  margin-top: 24px; /* この項目の設定 */
+  align-items: start; /* 並べた要素の縦方向の揃え方 */
+}
+
+/* 予定一覧の1件分 */
+.calendar-event-item {
+  display: flex; /* 要素の表示方法や並べ方 */
+  align-items: flex-start; /* 並べた要素の縦方向の揃え方 */
+  gap: 14px; /* 要素同士の隙間 */
+  width: 100%; /* 横幅 */
+  text-align: left; /* 文字の揃え方 */
+  padding: 14px; /* 要素の内側の余白 */
+  border: 1px solid var(--color-line); /* 枠線の太さ・種類・色 */
+  border-radius: 12px; /* 角の丸み */
+  background: var(--color-event-card); /* 背景色・画像・グラデーション */
+  color: var(--color-text); /* 文字色 */
+}
+
+/* 予定にマウスを乗せたとき */
+.calendar-event-item:hover {
+  border-color: var(--color-accent); /* 枠線の色 */
+}
+
+/* 予定の時刻 */
+.calendar-event-time {
+  color: var(--color-accent); /* 文字色 */
+  font-size: 12px; /* 文字の大きさ */
+  font-weight: 800; /* 文字の太さ */
+  min-width: 48px; /* 横幅の最小値 */
+  padding-top: 2px; /* この項目の設定 */
+}
+
+/* 予定のタイトルと詳細 */
+.calendar-event-content {
+  display: grid; /* 要素の表示方法や並べ方 */
+  gap: 5px; /* 要素同士の隙間 */
+}
+
+/* 予定タイトル */
+.calendar-event-content strong {
+  font-size: 13px; /* 文字の大きさ */
+}
+
+/* 予定の補足・詳細 */
+.calendar-event-content small {
+  color: var(--color-muted); /* 文字色 */
+  font-size: 11px; /* 文字の大きさ */
+  white-space: pre-wrap; /* 空白や改行の扱い */
+}
+
+/* 予定入力フォーム */
+.calendar-event-form {
+  min-width: 0; /* 横幅の最小値 */
+}
+
+/* 予定フォームの操作ボタン */
+.event-form-actions {
+  display: flex; /* 要素の表示方法や並べ方 */
+  gap: 8px; /* 要素同士の隙間 */
+  flex-wrap: wrap; /* 横に並びきらない要素を折り返すか */
+  justify-content: flex-end; /* 並べた要素の横方向の配置 */
+}
+
+/* 予定入力フォーム見出し */
+.calendar-event-form .section-heading {
+  margin-bottom: 18px; /* この項目の設定 */
+}
+
+@media (max-width:760px) {
+  /* カレンダーの日付1マス */
+  .calendar-day {
+    min-height: 58px; /* 最低限確保する高さ */
+    padding: 7px 5px; /* 要素の内側の余白 */
+    gap: 6px; /* 要素同士の隙間 */
+    border-radius: 9px; /* 角の丸み */
+  }
+  /* 該当するHTML要素の見た目を設定 */
+  .calendar-day-number {
+    font-size: 12px; /* 文字の大きさ */
+  }
+  /* 日付マス内の予定数 */
+  .calendar-event-count {
+    font-size: 9px; /* 文字の大きさ */
+  }
+  /* 日付を7列に並べるカレンダー本体 */
+  .calendar-grid {
+    gap: 4px; /* 要素同士の隙間 */
+  }
+  /* 日付別予定と入力欄の配置 */
+  .calendar-details {
+    grid-template-columns: 1fr; /* Gridの列数と列幅 */
+  }
+  /* 月を移動する操作ボタンの並び */
+  .calendar-month-controls {
+    width: 100%; /* 横幅 */
+    justify-content: space-between; /* 並べた要素の横方向の配置 */
+  }
+  /* カレンダー上部の年月・操作ボタン行 */
+  .calendar-toolbar {
+    align-items: flex-start; /* 並べた要素の縦方向の揃え方 */
+  }
+  /* 予定フォームの操作ボタン */
+  .event-form-actions {
+    justify-content: stretch; /* 並べた要素の横方向の配置 */
+  }
+  /* 該当するHTML要素の見た目を設定 */
+  .event-form-actions .button {
+    flex: 1; /* この項目の設定 */
+  }
+}
