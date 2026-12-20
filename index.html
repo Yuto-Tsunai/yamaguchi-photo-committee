@@ -32,7 +32,7 @@
           <span>PRIVATE SPACE</span><span>予定の共有（カレンダー）</span><span>予定の投稿</span>
         </div>
       </div>
-      <section class="login-card panel">       
+      <section class="login-card panel">
         <h2>ログインする</h2>
         <p class="muted">事前に登録されたGoogleアカウントでログインしてください。</p>
         <button id="login-button" class="button button-primary google-button">
@@ -83,29 +83,6 @@
           </iframe>
         </div>
         <p class="fine-print">非公開カレンダーのため、カレンダー側で共有権限が付与されたGoogleアカウントで表示されます。</p>
-      </section>
-          <form id="event-form" class="post-form calendar-event-form">
-            <div class="section-heading"><div><p class="eyebrow">ADD / EDIT EVENT</p><h2 id="event-form-heading">予定を追加</h2></div></div>
-            <label for="event-title">予定名</label>
-            <input id="event-title" maxlength="100" required placeholder="例：部会オンライン打ち合わせ">
-            <label for="event-start">開始日時</label>
-            <input id="event-start" type="datetime-local" required>
-            <label for="event-end">終了日時</label>
-            <input id="event-end" type="datetime-local" required>
-            <label for="event-description">内容・場所（任意）</label>
-            <textarea id="event-description" rows="3" maxlength="2000" placeholder="予定の内容や場所など"></textarea>
-            <div class="form-footer">
-              <span class="muted">登録した予定は部会メンバー全員に共有されるよ。</span>
-              <div class="event-form-actions">
-                <button id="event-cancel" class="button button-quiet hidden" type="button">編集をやめる</button>
-                <button id="event-delete" class="button button-quiet hidden" type="button">削除</button>
-                <button id="event-submit" class="button button-primary" type="submit">予定を登録</button>
-              </div>
-            </div>
-            <p id="event-message" class="message" aria-live="polite"></p>
-          </form>
-        </div>
-        <p class="fine-print">予定データはFirebase Firestoreに保存され、承認済みメンバーだけが読み書きできるよ。</p>
       </section>
 
       <section id="posts-panel" class="panel tab-panel hidden">
