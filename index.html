@@ -67,23 +67,23 @@
       </section>
 
       <section id="calendar-panel" class="panel tab-panel hidden">
-        <div class="section-heading"><div><p class="eyebrow">SHARED SCHEDULE</p><h2>部会カレンダー</h2></div><span class="private-label">PRIVATE</span></div>
-        <p class="muted">このサイトにログインできる部会メンバーだけが閲覧・登録できる予定表だよ。</p>
-        <div class="calendar-toolbar">
-          <div class="calendar-month-controls">
-            <button id="calendar-prev" class="button button-quiet" type="button" aria-label="前の月">‹</button>
-            <h3 id="calendar-month-label">----</h3>
-            <button id="calendar-next" class="button button-quiet" type="button" aria-label="次の月">›</button>
-            <button id="calendar-today" class="button button-quiet" type="button">今日</button>
-          </div>
-          <span id="calendar-status" class="live-label"><i></i> FIRESTORE</span>
+        <div class="section-heading">
+          <div><p class="eyebrow">SHARED SCHEDULE</p><h2>部会カレンダー</h2></div>
+          <span class="private-label">PRIVATE</span>
         </div>
-        <div class="calendar-grid" id="calendar-grid" aria-label="月間カレンダー"></div>
-        <div class="calendar-details">
-          <section class="calendar-day-events">
-            <div class="section-heading"><div><p class="eyebrow">SELECTED DATE</p><h2 id="selected-date-label">日付を選択</h2></div></div>
-            <div id="calendar-event-list" class="post-list"><p class="muted">予定を読み込んでいます…</p></div>
-          </section>
+        <p class="muted">共有設定された部会メンバーが閲覧できるGoogleカレンダーです。</p>
+        <div class="calendar-embed-wrap">
+          <iframe
+            id="google-calendar-frame"
+            title="部会カレンダー"
+            src=""
+            style="border: 0; width: 100%; height: 600px; border-radius: 12px;"
+            frameborder="0"
+            scrolling="no">
+          </iframe>
+        </div>
+        <p class="fine-print">非公開カレンダーのため、カレンダー側で共有権限が付与されたGoogleアカウントで表示されます。</p>
+      </section>
           <form id="event-form" class="post-form calendar-event-form">
             <div class="section-heading"><div><p class="eyebrow">ADD / EDIT EVENT</p><h2 id="event-form-heading">予定を追加</h2></div></div>
             <label for="event-title">予定名</label>
