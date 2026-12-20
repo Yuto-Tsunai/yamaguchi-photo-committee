@@ -6,7 +6,7 @@ import {
   getFirestore, doc, getDoc, collection, addDoc, query, orderBy,
   limit, onSnapshot, serverTimestamp, deleteDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import { firebaseConfig, calendarEmbedUrl } from "./firebase-config.js";
+import { firebaseConfig, calendarOptions } from "./firebase-config.js";
 
 const $ = (id) => document.getElementById(id);
 const loginView = $("login-view");
@@ -110,14 +110,53 @@ function showApp() {
   appView.classList.remove("hidden");
   userArea.classList.remove("hidden");
   $("user-name").textContent = currentUser.member.displayName || currentUser.displayName || "メンバー";
-  renderCalendarEmbed();
+  setupCalendarSelector();
   showPanel("home-panel");
 }
 
-function renderCalendarEmbed() {
+function getAvailableCalendars() {
+  const role = currentUser?.member?.role || "member";
+  const allowed = currentUser?.member?.allowedCalendars;
+  const list = Array.isArray(calendarOptions) ? calendarOptions : [];
+
+  return list.filter(item => {
+    if (Array.isArray(allowed) && !allowed.includes(item.id)) {
+      return false;
+    }
+    if (item.adminOnly && role !== "admin") {
+      return false;
+    }
+    return true;
+  });
+}
+
+function setupCalendarSelector() {
+  const select = $("calendar-select");
   const frame = $("google-calendar-frame");
-  if (!frame || !calendarEmbedUrl) return;
-  frame.src = calendarEmbedUrl;
+  if (!frame) return;
+
+  const available = getAvailableCalendars();
+
+  if (select) {
+    select.replaceChildren();
+    available.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item.id;
+      option.textContent = item.label;
+      select.append(option);
+    });
+    select.disabled = available.length <= 1;
+
+    const applySelectedCalendar = () => {
+      const chosen = available.find(item => item.id === select.value) || available[0];
+      frame.src = chosen ? chosen.url : "";
+    };
+
+    select.onchange = applySelectedCalendar;
+    applySelectedCalendar();
+  } else if (available[0]) {
+    frame.src = available[0].url;
+  }
 }
 
 function showPanel(panelId) {
