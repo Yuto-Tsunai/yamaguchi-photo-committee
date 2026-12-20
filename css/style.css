@@ -775,3 +775,49 @@ h2 {
     flex: 1;
   }
 }
+/* カレンダー切り替え欄 */
+.calendar-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+/* 切り替え欄の説明 */
+.calendar-selector label {
+  color: var(--color-form-label);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* カレンダー選択ボックス */
+.calendar-select {
+  min-width: 260px;
+  max-width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 10px;
+  background: var(--color-input-background);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 選択時の枠線 */
+.calendar-select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* スマートフォン表示 */
+@media (max-width: 760px) {
+  .calendar-selector {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-select {
+    width: 100%;
+  }
+}
