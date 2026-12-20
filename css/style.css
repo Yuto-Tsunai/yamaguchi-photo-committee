@@ -9,18 +9,18 @@
 :root {
   color-scheme: dark; /* ブラウザー標準の入力欄なども暗色テーマに合わせる */
   /* 基本カラー */
-  --color-background: #0b1020; /* ページ全体の背景色 */
-  --color-panel: rgba(19, 28, 47, .88); /* 半透明パネルの背景色 */
-  --color-panel-strong: #17233a; /* 濃いパネル背景 */
+  --color-background: #3fa1ad; /* ページ全体の背景色 */
+  --color-panel: rgb(255, 255, 255); /* 半透明パネルの背景色 */
+  --color-panel-strong: #f3f3f34f; /* 濃いパネル背景 */
   --color-line: rgba(174, 194, 225, .13); /* 枠線・区切り線 */
-  --color-text: #edf3ff; /* 通常の文字色 */
+  --color-text: #000000; /* 通常の文字色 */
   --color-muted: #91a0b9; /* 補足説明などの薄い文字色 */
   --color-accent: #78dec9; /* メインのアクセント色 */
   --color-accent-secondary: #8ca9ff; /* 2番目のアクセント色 */
   --color-danger: #ff8c9b; /* エラー・削除などの注意色 */
   --color-background-glow: #1b2a49; /* ページ上部の背景グラデーション */
-  --color-glow-blue: #5d8cff; /* 左側のぼかし光 */
-  --color-glow-green: #55d7bd; /* 右側のぼかし光 */
+  --color-glow-blue: #fffb00; /* 左側のぼかし光 */
+  --color-glow-green: #fbff00; /* 右側のぼかし光 */
   --color-logo-start: #7ae0ca; /* ロゴ背景グラデーション開始色 */
   --color-logo-end: #83a6ff; /* ロゴ背景グラデーション終了色 */
   --color-logo-text: #0c1727; /* ロゴ内の文字色 */
@@ -31,7 +31,7 @@
   --color-button-quiet-text: #d7e1f2; /* 控えめなボタンの文字色 */
   --color-button-gradient-end: #a3e8d7; /* メインボタンのグラデーション終了色 */
   --color-button-primary-text: #0a1a20; /* メインボタンの文字色 */
-  --color-google-blue: #4285f4; /* GoogleのGマークの青 */
+  --color-google-blue: #ff0000; /* GoogleのGマークの青 */
   --color-footer: #64738c; /* フッターの文字色 */
   --color-card: rgba(28,42,65,.55); /* ホーム画面カードの背景 */
   --color-post: rgba(28,42,65,.42); /* 投稿カードの背景 */
@@ -72,7 +72,7 @@ button {
 
 /* このクラスが付いた要素を画面から隠す */
 .hidden {
-  display: none; /* 要素の表示方法や並べ方 */
+  display: none !important;
 }
 
 /* 背景に浮かぶ、ぼかした光の共通設定 */
