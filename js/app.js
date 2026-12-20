@@ -136,6 +136,9 @@ function setupCalendarSelector() {
   if (!frame) return;
 
   const available = getAvailableCalendars();
+  console.log("登録カレンダー:", calendarOptions);
+console.log("表示可能カレンダー:", available);
+console.log("選択欄:", select);
 
   if (select) {
     select.replaceChildren();
