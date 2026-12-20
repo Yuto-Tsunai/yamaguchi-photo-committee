@@ -74,6 +74,14 @@
           <span class="private-label">PRIVATE</span>
         </div>
         <p class="muted">共有設定された部会メンバーが閲覧できるGoogleカレンダーです。</p>
+        <!-- カレンダー切り替え欄 -->
+<div class="calendar-selector">
+  <label for="calendar-select">表示するカレンダー</label>
+
+  <select id="calendar-select" class="calendar-select">
+    <option value="">カレンダーを読み込んでいます...</option>
+  </select>
+</div>
         <div class="calendar-embed-wrap">
           <iframe
             id="google-calendar-frame"
