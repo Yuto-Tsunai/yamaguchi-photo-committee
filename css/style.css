@@ -7,44 +7,53 @@
 ============================================================
 */
 :root {
-  color-scheme: dark; /* ブラウザー標準の入力欄なども暗色テーマに合わせる */
-  /* 基本カラー */
-  --color-background: #3fa1ad; /* ページ全体の背景色 */
-  --color-panel: rgb(255, 255, 255); /* 半透明パネルの背景色 */
-  --color-panel-strong: #f3f3f34f; /* 濃いパネル背景 */
-  --color-line: rgba(174, 194, 225, .13); /* 枠線・区切り線 */
-  --color-text: #000000; /* 通常の文字色 */
-  --color-muted: #91a0b9; /* 補足説明などの薄い文字色 */
-  --color-accent: #78dec9; /* メインのアクセント色 */
-  --color-accent-secondary: #8ca9ff; /* 2番目のアクセント色 */
-  --color-danger: #ff8c9b; /* エラー・削除などの注意色 */
-  --color-background-glow: #1b2a49; /* ページ上部の背景グラデーション */
-  --color-glow-blue: #fffb00; /* 左側のぼかし光 */
-  --color-glow-green: #fbff00; /* 右側のぼかし光 */
-  --color-logo-start: #7ae0ca; /* ロゴ背景グラデーション開始色 */
-  --color-logo-end: #83a6ff; /* ロゴ背景グラデーション終了色 */
-  --color-logo-text: #0c1727; /* ロゴ内の文字色 */
-  --color-chip-text: #b8c7df; /* 小さなラベルの文字色 */
-  --color-accent-soft: rgba(120,222,201,.12); /* 薄いアクセント色の背景 */
-  --color-fine-print: #71819b; /* 小さな注意書きの文字色 */
-  --color-button-quiet: #202c42; /* 控えめなボタンの背景 */
-  --color-button-quiet-text: #d7e1f2; /* 控えめなボタンの文字色 */
-  --color-button-gradient-end: #a3e8d7; /* メインボタンのグラデーション終了色 */
-  --color-button-primary-text: #0a1a20; /* メインボタンの文字色 */
-  --color-google-blue: #ff0000; /* GoogleのGマークの青 */
-  --color-footer: #64738c; /* フッターの文字色 */
-  --color-card: rgba(28,42,65,.55); /* ホーム画面カードの背景 */
-  --color-post: rgba(28,42,65,.42); /* 投稿カードの背景 */
-  --color-post-text: #c2cee0; /* 投稿本文の文字色 */
-  --color-calendar-frame: #fff; /* 埋め込みカレンダーの外側背景 */
-  --color-form-label: #c7d4e8; /* 入力フォームの項目名の文字色 */
-  --color-input-background: #0e1728; /* 入力欄の背景色 */
-  --color-input-border: #2a3953; /* 入力欄の枠線色 */
-  --color-calendar-day: rgba(28,42,65,.52); /* カレンダーの日付マスの背景 */
-  --color-calendar-hover: rgba(120,222,201,.08); /* 日付マスにマウスを乗せたときの背景 */
-  --color-calendar-selected: rgba(120,222,201,.10); /* 選択中の日付マスの背景 */
-  --color-event-card: rgba(28,42,65,.48); /* 予定カード・予定入力欄の背景 */
-  font-family: Inter, "Yu Gothic UI", "Meiryo", sans-serif; /* サイト全体で使うフォント */
+  --bg-main: #050505;
+  --bg-surface: #0e0e10;
+  --bg-elevated: #16161a;
+  --text-main: #f5f5f7;
+  --text-muted: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --accent: #ffffff;
+  --font-jp: "BIZ UDPGothic", "BIZ UDPゴシック", sans-serif;
+}
+
+html,
+body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-main) !important;
+  font-family: var(--font-jp) !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-jp) !important;
+}
+
+.panel,
+.mini-card,
+.post-item,
+.login-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+input,
+textarea,
+select {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+}
+
+.muted,
+.fine-print {
+  color: var(--text-muted);
+}
+
+.hidden {
+  display: none !important;
 }
 
 /* すべてのHTML要素に共通する幅と高さの計算方法 */
